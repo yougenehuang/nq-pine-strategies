@@ -15,16 +15,20 @@ TradingView Pine Script (v6) strategies for Nasdaq E-mini futures (NQ1!), 1-minu
 
 **Backtest settings:** 1 contract, $50,000 initial capital, $2.25 commission per contract, 1 tick slippage.
 
-**Results**
+**Results** (Python port of the Pine logic, IBKR 1-minute NQ data, 1 NQ contract, after costs)
 
 | Metric | Value |
 |---|---|
-| Test period | TBD |
-| Net profit | TBD |
-| Trades | TBD |
-| Win rate | TBD |
-| Profit factor | TBD |
-| Max drawdown | TBD |
+| Test period | Jul 15, 2024 to Jun 30, 2026 |
+| Trades | 110 (67 long, 43 short) |
+| Win rate | 60.0% |
+| Profit factor | 1.41 |
+| Net profit | +$25,062 |
+| Max drawdown | $10,567 |
+
+By year: PF 4.32 in 2024, 1.29 in 2025, 0.99 in 2026. The rules were tuned on this same period, so these are in-sample numbers.
+
+**Out-of-sample check.** IBKR has no NQ futures data before mid-2024, so I re-ran the rules on NDX cash-index 1-minute bars (QQQ extended hours for the higher-timeframe colors) for 2016 to mid-2024 plus Jul to Nov 2026. With no box filter and stop rules scaled to price: 399 trades, 49.9% win rate, PF 1.18. The edge mostly fades outside the tuning years, so treat this as slightly positive, not proven.
 
 `nq_box_breakout_v3.pine` is the earlier version without the higher-timeframe direction filter and stop cap.
 
